@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stage & Job Connect</title>
+<meta name="description" content="CV, lettres de motivation et formations en ligne certifiées FDFP, à Abidjan.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: haut de gamme, rassurant, lumineux — un cabinet sérieux qui accueille avec le sourire.
+   IDEA: une agence de carrière : on choisit, on signe, on se forme, on réussit.
+   PICTURE: illustrations sur mesure de personnes heureuses : formation en ligne, signature de contrat, classe.
+   COLOUR and TYPE: blanc dominant, bleu du logo #0a7fc2/#29b6e6 en appui, vert #5cb82a en accent ; Plus Jakarta Sans.
+   LAYOUT: en-tête blanc, héros lumineux, catalogue en trois familles, bande confiance, formulaire en une colonne, pied bleu. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#06182a);--soft:light-dark(#f1f9fd,#0b2338);--card:light-dark(#ffffff,#0e2a43);
+--ink:light-dark(#0b2a3f,#eaf4fb);--mute:light-dark(#4f6578,#a8bccd);--line:light-dark(#dbe9f2,#1d3d5a);
+--blue:#0a7fc2;--sky:#29b6e6;--green:#5cb82a;--green-l:#7ccf2a;--deep:#073b5e;
+--bt:light-dark(#0a7fc2,#4cc4ee);--gt:light-dark(#3d8a14,#8ad94a);--shadow:0 18px 50px light-dark(#0a3b5e1f,#0006)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;text-wrap:balance;margin:0;font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(30px,4vw,44px)}h3{font-size:22px}
+a{color:inherit}
+.band{padding:clamp(44px,6vw,88px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{color:var(--mute);font-size:17px;max-width:42em;margin:14px 0 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 24px;border-radius:999px;border:0;font:700 16px "Plus Jakarta Sans",sans-serif;text-decoration:none;cursor:pointer;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn.p{background:var(--blue);color:#fff;box-shadow:0 10px 24px #0a7fc244}
+.btn.w{background:var(--green);color:#fff;box-shadow:0 10px 24px #5cb82a44}
+.btn.o{background:transparent;color:var(--bt);box-shadow:inset 0 0 0 2px var(--line)}
+.btn svg{width:20px;height:20px;flex:none}
+:focus-visible{outline:3px solid var(--green-l);outline-offset:3px}
+/* header */
+header{position:sticky;top:0;z-index:9;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:8px max(5vw,16px)}
+header .wrap{display:flex;align-items:center;gap:14px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:19px;letter-spacing:-.02em}
+.brand img{width:52px;height:50px;border-radius:12px;background:#fff;padding:3px}
+nav{margin-left:auto;display:flex;gap:2px;align-items:center}
+nav a{text-decoration:none;padding:10px 14px;border-radius:999px;font-weight:600;font-size:15px;color:var(--mute)}
+nav a:hover{color:var(--bt);background:var(--soft)}
+nav .btn{min-height:44px;padding:0 18px;font-size:15px;margin-left:6px}
+/* hero */
+.hero{background:radial-gradient(900px 500px at 85% 20%,light-dark(#dff3fc,#0c3050),transparent 70%),radial-gradient(600px 400px at 0% 100%,light-dark(#eaf7e0,#0d2e22),transparent 70%),var(--bg)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center}
+.kicker{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-weight:600;font-size:14px;color:var(--gt);margin-bottom:20px}
+.kicker i{width:8px;height:8px;border-radius:50%;background:var(--green)}
+.hero h1{font-size:clamp(38px,5.4vw,62px)}
+.hero h1 span{color:var(--bt)}
+.hero p{font-size:18px;color:var(--mute);max-width:32em;margin:20px 0 28px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.assur{display:flex;gap:10px 22px;flex-wrap:wrap;margin-top:30px;padding:0;list-style:none;font-weight:600;font-size:15px}
+.assur li{display:flex;align-items:center;gap:8px}
+.ok{flex:none;width:22px;height:22px;border-radius:50%;background:var(--green);display:grid;place-items:center}
+.ok svg{width:12px;height:12px}
+.ill{width:100%;height:auto;display:block}
+.hero .ill{filter:drop-shadow(0 30px 40px light-dark(#0a3b5e22,#0008));animation:rise .9s ease-out both}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}}
+@media(prefers-reduced-motion:reduce){.hero .ill{animation:none}html{scroll-behavior:auto}.btn{transition:none}}
+/* catalogue */
+.soft{background:var(--soft)}
+.cat{margin-top:56px}
+.cat-h{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;margin-bottom:20px}
+.ic{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;color:#fff}
+.ic svg{width:28px;height:28px}
+.cat-h p{margin:4px 0 0;color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.svc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:10px;transition:box-shadow .2s,border-color .2s}
+.svc:hover{box-shadow:var(--shadow);border-color:transparent}
+.svc h4{margin:0;font-size:18px;line-height:1.25;font-weight:700}
+.svc p{margin:0;color:var(--mute);font-size:15px;flex:1}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tag{font-size:13px;padding:3px 10px;border-radius:999px;background:var(--soft);color:var(--bt);font-weight:600}
+.tag.g{color:var(--gt);background:light-dark(#eef8e6,#12301c)}
+.svc .btn{min-height:44px;font-size:15px;margin-top:6px;background:var(--soft);color:var(--bt);box-shadow:none}
+.svc .btn:hover{background:var(--blue);color:#fff}
+.train{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(20px,3vw,36px);margin-top:56px}
+.train h3{font-size:clamp(24px,3vw,32px)}
+.train ul{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:12px}
+.train li{display:flex;gap:12px;align-items:flex-start}
+.train li b{display:block}
+.train li span{color:var(--mute);font-size:15px}
+.must{margin-top:18px;padding:14px 16px;border-radius:14px;background:light-dark(#fff7e6,#33270b);color:light-dark(#7a4d00,#ffd58a);font-size:15px;font-weight:600}
+/* data */
+.databand{background:linear-gradient(160deg,#052338,#073b5e 60%,#0a5a8a);color:#fff;position:relative;overflow:hidden}
+.databand .wrap{position:relative}
+.databand .lead{color:#cfe7f6}
+#bin{position:absolute;inset:0;width:100%;height:100%;opacity:.16}
+.strip{margin-top:28px}
+.dgrid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px;margin-top:24px;align-items:start}
+figure{margin:0}
+figcaption{color:#cfe7f6;font-size:14px;margin-top:10px}
+.dgrid .ill{filter:drop-shadow(0 24px 40px #0009)}
+@media(max-width:860px){.dgrid{grid-template-columns:minmax(0,1fr)}.dgrid figure:last-child .ill{max-width:380px;margin:0 auto}}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:32px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.step .ic{width:48px;height:48px;border-radius:14px;margin-bottom:14px}
+.step h3{font-size:19px}
+.step p{margin:6px 0 0;color:var(--mute);font-size:15px}
+/* trust */
+.trust{background:linear-gradient(135deg,var(--deep),var(--blue));color:#fff}
+.trust .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,60px);align-items:center}
+.trust .lead{color:#cfe7f6}
+.tl{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:16px}
+.tl li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start}
+.tl .ic{width:44px;height:44px;border-radius:12px;background:#ffffff1f}
+.tl .ic svg{width:22px;height:22px}
+.tl b{display:block;font-size:17px}
+.tl span{color:#cfe7f6;font-size:15px}
+.trust .pic{background:#ffffff14;border-radius:28px;padding:18px}
+/* form */
+.form-band .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:clamp(28px,4vw,56px);align-items:start}
+form{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(20px,3vw,34px);display:grid;gap:18px;box-shadow:var(--shadow)}
+label{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 4px;font-weight:600;font-size:15px}
+label>input,label>select,label>textarea{flex:1 1 100%}
+label>.hint{margin-left:4px}
+.req{color:#d1435b}
+input,select,textarea{font:16px "Plus Jakarta Sans",sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;min-height:50px;width:100%;transition:border-color .15s}
+input:focus,select:focus,textarea:focus{border-color:var(--sky);outline:none;box-shadow:0 0 0 4px #29b6e633}
+textarea{min-height:110px;resize:vertical}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+fieldset{border:0;padding:0;margin:0;display:grid;gap:8px}
+legend{font-weight:600;font-size:15px;margin-bottom:8px;padding:0}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{position:relative;display:block}
+.chip input{position:absolute;opacity:0;inset:0;margin:0;min-height:0;cursor:pointer}
+.chip span{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);font-weight:600;font-size:15px}
+.chip input:checked+span{background:var(--blue);border-color:var(--blue);color:#fff}
+.chip input:focus-visible+span{outline:3px solid var(--green-l);outline-offset:2px}
+.equip{background:var(--soft);border-radius:16px;padding:16px;display:grid;gap:14px}
+.equip p{margin:0;font-size:14px;color:var(--mute)}
+.drop{position:relative;display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:center;padding:16px;border:2px dashed var(--line);border-radius:14px;background:var(--card);cursor:pointer;font-weight:500}
+.drop.over,.drop:hover{border-color:var(--sky)}
+.drop svg{width:32px;height:32px;color:var(--bt)}
+.drop small{color:var(--mute);font-size:13px}
+.drop input{position:absolute;inset:0;opacity:0;cursor:pointer;min-height:0}
+.drop:focus-within{outline:3px solid var(--green-l);outline-offset:2px}
+.flist{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.flist:empty{display:none}
+.flist li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 6px 6px 12px;font-size:14px}
+.flist span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.flist small{color:var(--mute);white-space:nowrap}
+.flist button{min-height:36px;min-width:36px;border:0;border-radius:8px;background:var(--soft);color:var(--ink);font-size:18px;cursor:pointer}
+.warn{display:none;font-size:14px;font-weight:600;color:light-dark(#7a4d00,#ffd58a)}
+.warn.on{display:block}
+.consent{display:grid;grid-template-columns:24px minmax(0,1fr);gap:10px;font-weight:500;font-size:14px;color:var(--mute);align-items:start}
+.consent input{width:22px;height:22px;min-height:0;margin:2px 0 0;accent-color:var(--blue)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.hint{font-size:13px;color:var(--mute);font-weight:400}
+.err{color:#d1435b;font-size:14px;margin:0;font-weight:600}
+.err:empty{display:none}
+.done-h{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:start}
+.done-h strong{font-size:18px}.done-h p{margin:4px 0 0;color:var(--mute);font-size:15px}
+.ok.big{width:40px;height:40px}.ok.big svg{width:20px;height:20px}
+.done.info .ok{background:var(--sky)}.done.bad .ok{background:#d1435b}
+.done.info .ok svg,.done.bad .ok svg{display:none}.done.info .ok::after{content:"i";color:#fff;font-weight:800;font-size:18px}.done.bad .ok::after{content:"!";color:#fff;font-weight:800;font-size:18px}
+.btn:disabled{opacity:.7;cursor:progress;transform:none}
+.done{display:none;background:var(--soft);border-radius:16px;padding:18px;gap:12px}
+.done.on{display:grid}
+.done pre{white-space:pre-wrap;font:14px/1.55 "Plus Jakarta Sans",sans-serif;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin:0;max-height:240px;overflow:auto}
+.contact{display:grid;gap:14px;margin-top:28px}
+.contact a,.contact div{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:center;text-decoration:none}
+.contact .ic{width:44px;height:44px;border-radius:12px}
+.contact .ic svg{width:22px;height:22px}
+.contact small{display:block;color:var(--mute);font-size:13px}
+.contact b{overflow-wrap:anywhere}
+.secure{display:flex;gap:8px;align-items:center;justify-content:center;font-size:13px;color:var(--mute)}
+.secure svg{width:16px;height:16px;flex:none}
+footer{background:var(--deep);color:#cfe7f6;padding:36px max(5vw,16px);font-size:14px}
+footer .wrap{display:flex;gap:18px 40px;flex-wrap:wrap;justify-content:space-between;align-items:center}
+footer b{color:#fff;font-size:18px}
+footer a{color:#fff}
+@media(max-width:980px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:860px){.hero .wrap,.form-band .wrap,.trust .wrap,.train{grid-template-columns:minmax(0,1fr)}nav a:not(.btn){display:none}.hero .ill{max-width:520px;margin:0 auto}}
+@media(max-width:600px){.row,.steps{grid-template-columns:minmax(0,1fr)}.brand span{display:none}nav .btn{padding:0 14px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="brand" href="#top"><img src="logo.webp" alt="Logo Stage & Job Connect"><span>Stage &amp; Job Connect</span></a>
+  <nav><a href="#services">Services</a><a href="#formations">Formations</a><a href="#confiance">Pourquoi nous</a><a href="#contact">Contact</a><a class="btn p" href="#demande">Faire une demande</a></nav>
+</div></header>
+
+<section class="hero band" id="top"><div class="wrap">
+  <div>
+    <div class="kicker"><i></i>Abidjan, Côte d'Ivoire · services en ligne</div>
+    <h1>Votre carrière mérite <span>le meilleur départ</span></h1>
+    <p>CV et lettres de motivation professionnels, formations en ligne en bureautique, data et métiers, avec certificat de formation FDFP. Faites votre demande en deux minutes.</p>
+    <div class="btns">
+      <a class="btn p" href="#demande">Demander un service</a>
+      <a class="btn o" href="#services">Découvrir nos services</a>
+    </div>
+    <ul class="assur">
+      <li><span class="ok"><svg viewBox="0 0 12 12"><path d="M2 6.5l2.5 2.5L10 3" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg></span>Certificat FDFP</li>
+      <li><span class="ok"><svg viewBox="0 0 12 12"><path d="M2 6.5l2.5 2.5L10 3" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg></span>CV en PDF et Word</li>
+      <li><span class="ok"><svg viewBox="0 0 12 12"><path d="M2 6.5l2.5 2.5L10 3" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg></span>Données confidentielles</li>
+    </ul>
+  </div>
+  <svg class="ill" id="ill1" viewBox="0 0 560 470" role="img" aria-label="Une apprenante souriante suit une formation en ligne sur son ordinateur"></svg>
+</div></section>
+
+<section class="band" id="services"><div class="wrap">
+  <h2>Nos services</h2>
+  <p class="lead">Trois familles de services pour préparer votre candidature et développer les compétences que recherchent les employeurs.</p>
+  <div id="cats"></div>
+  <div class="train" id="formations">
+    <div>
+      <h3>Comment se déroulent nos formations</h3>
+      <ul>
+        <li><span class="ok"><svg viewBox="0 0 12 12"><path d="M2 6.5l2.5 2.5L10 3" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg></span><div><b>En ligne, depuis chez vous</b><span>Les formations se déroulent généralement en ligne.</span></div></li>
+        <li><span class="ok"><svg viewBox="0 0 12 12"><path d="M2 6.5l2.5 2.5L10 3" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg></span><div><b>Certificat de formation FDFP</b><span>Un certificat FDFP valorise votre formation auprès des employeurs.</span></div></li>
+        <li><span class="ok"><svg viewBox="0 0 12 12"><path d="M2 6.5l2.5 2.5L10 3" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg></span><div><b>Accompagnement personnalisé</b><span>Nous faisons le point avec vous avant de démarrer.</span></div></li>
+      </ul>
+      <p class="must">Obligatoire : un ordinateur et une connexion internet Wi-Fi pour suivre les formations.</p>
+    </div>
+    <svg class="ill" id="ill3" viewBox="0 0 520 340" role="img" aria-label="Un groupe d'apprenants souriants en formation"></svg>
+  </div>
+</div></section>
+
+<section class="band databand" id="data">
+  <svg id="bin" aria-hidden="true" preserveAspectRatio="xMidYMid slice" viewBox="0 0 1200 700"></svg>
+  <div class="wrap">
+  <h2>Des données brutes aux décisions</h2>
+  <p class="lead">Avec nos formations SQL, data et analytics, Power BI et Power Automate, vous apprenez à transformer des données en tableaux de bord clairs et à automatiser les tâches répétitives.</p>
+  <svg class="ill strip" id="ill6" viewBox="0 0 1000 150" role="img" aria-label="Des données binaires transformées en graphique"></svg>
+  <div class="dgrid">
+    <figure><svg class="ill" id="ill4" viewBox="0 0 640 420" role="img" aria-label="Tableau de bord Power BI avec indicateurs, courbe, barres et anneau"></svg><figcaption>Tableau de bord Power BI : indicateurs clés, tendances et répartition. Chiffres d'exemple.</figcaption></figure>
+    <figure><svg class="ill" id="ill5" viewBox="0 0 360 494" role="img" aria-label="Flux Power Automate : déclencheur, condition, approbation et e-mail"></svg><figcaption>Flux Power Automate : une demande reçue est vérifiée, approuvée, enregistrée et notifiée automatiquement.</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="band soft"><div class="wrap">
+  <h2>Comment ça marche</h2>
+  <div class="steps" id="steps"></div>
+</div></section>
+
+<section class="band trust" id="confiance"><div class="wrap">
+  <div>
+    <h2>Vous êtes entre de bonnes mains</h2>
+    <p class="lead">Nous traitons chaque demande avec soin, discrétion et transparence.</p>
+    <ul class="tl" id="tl"></ul>
+  </div>
+  <div class="pic"><svg class="ill" id="ill2" viewBox="0 0 520 380" role="img" aria-label="Deux personnes souriantes se serrent la main après la signature d'un contrat"></svg></div>
+</div></section>
+
+<section class="band form-band" id="demande"><div class="wrap">
+  <div id="contact">
+    <h2>Faire une demande</h2>
+    <p class="lead">Choisissez votre service et laissez vos coordonnées. Cliquez sur « Envoyer » : votre demande et vos documents nous parviennent directement, en toute confidentialité.</p>
+    <div class="contact">
+      <a href="https://wa.me/2250788895713" target="_blank" rel="noopener"><span class="ic" style="background:#25a244"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg></span><span><small>WhatsApp</small><b>+225 07 88 89 57 13</b></span></a>
+      <a href="mailto:stage.jobsconnect@gmail.com"><span class="ic" style="background:var(--blue)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><span><small>E-mail</small><b>stage.jobsconnect@gmail.com</b></span></a>
+      <div><span class="ic" style="background:var(--green)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></span><span><small>Adresse</small><b>Abidjan, Côte d'Ivoire</b></span></div>
+    </div>
+  </div>
+  <form id="f" novalidate>
+    <label for="svc">Service souhaité <span class="req">*</span><select id="svc" name="service" required></select></label>
+    <fieldset id="fmtBox"><legend>Format de livraison</legend><div class="chips">
+      <label class="chip"><input type="radio" name="fmt" value="PDF"><span>PDF</span></label>
+      <label class="chip"><input type="radio" name="fmt" value="Word"><span>Word</span></label>
+      <label class="chip"><input type="radio" name="fmt" value="PDF et Word" checked><span>PDF et Word</span></label>
+    </div></fieldset>
+    <div class="equip" id="upBox">
+      <label for="files">Vos documents <span class="hint">(facultatif) ancien CV, photo, diplômes, attestations…</span></label>
+      <label class="drop" for="files"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 16V4M7 9l5-5 5 5M4 16v4h16v-4"/></svg><span><b>Choisir des fichiers</b> ou les glisser ici<br><small>PDF, Word, JPEG, PNG… 5 fichiers maximum, 10 Mo au total</small></span>
+        <input type="file" id="files" name="fichiers[]" multiple accept=".pdf,.doc,.docx,.odt,.rtf,.txt,.jpg,.jpeg,.png,.webp,.heic,.gif,image/*,application/pdf"></label>
+      <ul class="flist" id="flist"></ul>
+      <p id="upNote">Vos fichiers sont transmis avec votre demande, de façon confidentielle.</p>
+    </div>
+    <div class="equip" id="eqBox">
+      <p>Formation en ligne : un ordinateur et une connexion internet Wi-Fi sont obligatoires.</p>
+      <fieldset><legend>Avez-vous un ordinateur ? <span class="req">*</span></legend><div class="chips">
+        <label class="chip"><input type="radio" name="pc" value="Oui"><span>Oui</span></label>
+        <label class="chip"><input type="radio" name="pc" value="Non"><span>Non</span></label></div></fieldset>
+      <fieldset><legend>Avez-vous une connexion internet Wi-Fi ? <span class="req">*</span></legend><div class="chips">
+        <label class="chip"><input type="radio" name="wifi" value="Oui"><span>Oui</span></label>
+        <label class="chip"><input type="radio" name="wifi" value="Non"><span>Non</span></label></div></fieldset>
+      <p class="warn" id="warn">Ces deux équipements sont obligatoires pour suivre la formation. Vous pouvez quand même envoyer votre demande : nous en parlerons ensemble.</p>
+    </div>
+    <div class="row">
+      <label for="nom">Nom et prénom <span class="req">*</span><input id="nom" name="nom" autocomplete="name" maxlength="80" required></label>
+      <label for="tel">WhatsApp / téléphone <span class="req">*</span><input id="tel" name="tel" type="tel" autocomplete="tel" maxlength="25" required placeholder="+225 07 00 00 00 00"></label>
+    </div>
+    <div class="row">
+      <label for="mail">E-mail <span class="hint">(facultatif)</span><input id="mail" name="email" type="email" autocomplete="email" maxlength="120"></label>
+      <label for="ville">Ville <span class="hint">(facultatif)</span><input id="ville" name="ville" autocomplete="address-level2" maxlength="60"></label>
+    </div>
+    <label for="msg">Votre message <span class="hint">poste visé, niveau actuel, disponibilités…</span><textarea id="msg" name="message" maxlength="1500"></textarea></label>
+    <div class="hp" aria-hidden="true"><label>Ne pas remplir<input name="_honey" tabindex="-1" autocomplete="off"></label></div>
+    <label class="consent"><input type="checkbox" id="ok" required><span>J'accepte que mes informations soient utilisées uniquement pour traiter ma demande. Elles ne sont jamais revendues ni partagées.</span></label>
+    <p class="err" id="err" role="alert"></p>
+    <button class="btn p" type="submit" id="go">Envoyer ma demande</button>
+    <p class="secure"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Aucun paiement n'est demandé sur ce site.</p>
+    <div class="done" id="done" role="status" aria-live="polite">
+      <div class="done-h"><span class="ok big" id="doneI"><svg viewBox="0 0 12 12"><path d="M2 6.5l2.5 2.5L10 3" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg></span><div><strong id="doneT"></strong><p id="doneP"></p></div></div>
+      <pre id="out"></pre>
+      <div class="btns"><button class="btn o" type="button" id="again">Faire une autre demande</button></div>
+    </div>
+  </form>
+</div></section>
+
+<footer><div class="wrap">
+  <div><b>Stage &amp; Job Connect</b><br>Connecter les talents d'aujourd'hui aux opportunités de demain.</div>
+  <div>Abidjan, Côte d'Ivoire<br>WhatsApp : +225 07 88 89 57 13<br><a href="mailto:stage.jobsconnect@gmail.com">stage.jobsconnect@gmail.com</a></div>
+</div></footer>
+
+<script>
+{
+const MODE = "formsubmit"; // "apercu" (claude.ai), "php" (hébergeur PHP) ou "formsubmit" (GitHub Pages)
+const PHP_ENDPOINT = "envoyer.php", DEST = "stage.jobsconnect@gmail.com";
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ICON = {
+ doc:'<path d="M7 3h7l5 5v13H7z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="M10 13h6M10 17h6" stroke="#fff" stroke-width="2" stroke-linecap="round"/>',
+ data:'<rect x="3" y="4" width="18" height="12" rx="2" fill="none" stroke="#fff" stroke-width="2"/><path d="M8 13v-3M12 13V8M16 13v-2M9 20h6" stroke="#fff" stroke-width="2" stroke-linecap="round"/>',
+ job:'<rect x="3" y="8" width="18" height="12" rx="2" fill="none" stroke="#fff" stroke-width="2"/><path d="M9 8V5h6v3M3 13h18" stroke="#fff" stroke-width="2"/>',
+ pick:'<path d="M5 7h14M5 12h14M5 17h9" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>',
+ send:'<path d="M4 12l16-8-6 17-3-7z" fill="#fff"/>',
+ talk:'<path d="M4 5h16v11H9l-5 4z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>',
+ star:'<path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-2.9-5.4 2.9 1.1-6L3.2 9.4l6.1-.8z" fill="#fff"/>',
+ lock:'<rect x="5" y="11" width="14" height="10" rx="2" fill="none" stroke="#fff" stroke-width="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="#fff" stroke-width="2"/>',
+ card:'<rect x="3" y="6" width="18" height="12" rx="2" fill="none" stroke="#fff" stroke-width="2"/><path d="M3 10h18" stroke="#fff" stroke-width="2"/>',
+ cert:'<circle cx="12" cy="9" r="5" fill="none" stroke="#fff" stroke-width="2"/><path d="M9 13l-2 8 5-3 5 3-2-8" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>'
+};
+const ic = (k, bg) => `<span class="ic" style="background:${bg}"><svg viewBox="0 0 24 24">${ICON[k]}</svg></span>`;
+const cats = [
+ {id:"candidature",t:"CV et lettres de motivation",d:"Des documents clairs et professionnels, livrés en PDF et en Word.",c:"#0a7fc2",i:"doc",doc:1,
+  s:[["CV en français","Mise en page moderne et contenu mis en valeur pour votre secteur.",["Français","PDF","Word"]],
+     ["CV en anglais","CV rédigé en anglais pour les candidatures internationales.",["Anglais","PDF","Word"]],
+     ["Lettre de motivation en français","Lettre personnalisée selon l'offre ou l'entreprise visée.",["Français","PDF","Word"]],
+     ["Lettre de motivation en anglais","Cover letter adaptée au poste et au pays visé.",["Anglais","PDF","Word"]]]},
+ {id:"digital",t:"Formations bureautique, data et Power Platform",d:"Les outils numériques que les employeurs demandent au quotidien.",c:"#29b6e6",i:"data",
+  s:[["Pack Office complet","Word, Excel, PowerPoint et Outlook, des bases aux usages avancés.",["Bureautique"]],
+     ["SQL","Interroger, filtrer et analyser des bases de données.",["Data"]],
+     ["Data et analytics","Nettoyer, analyser et interpréter des données pour décider.",["Data"]],
+     ["Power BI","Construire des tableaux de bord et des rapports interactifs.",["Power Platform"]],
+     ["Power Apps","Créer des applications métier sans coder.",["Power Platform"]],
+     ["Power Automate","Automatiser les tâches et les flux de travail répétitifs.",["Power Platform"]]]},
+ {id:"metiers",t:"Formations métier",d:"Des compétences opérationnelles pour la gestion, la finance et l'industrie.",c:"#5cb82a",i:"job",
+  s:[["Logistique","Gestion des stocks, des flux et de la chaîne d'approvisionnement.",["Gestion"]],
+     ["Ressources humaines","Recrutement, administration du personnel et gestion des talents.",["Gestion"]],
+     ["Comptabilité","Principes comptables, écritures et états financiers.",["Finance"]],
+     ["Modélisation financière","Construire des modèles de prévision et d'évaluation sur Excel.",["Finance"]],
+     ["Suivi et évaluation de projet","Indicateurs, cadre logique et rapports de suivi.",["Projet"]],
+     ["Kaizen et Lean Six Sigma","Amélioration continue et réduction de la variabilité.",["Industrie"]],
+     ["Lean management","Éliminer les gaspillages et fluidifier les processus.",["Industrie"]],
+     ["Suivi de la maintenance par GMAO","Planifier et suivre la maintenance avec un logiciel de GMAO.",["Industrie"]],
+     ["Suivi de la production par GPAO","Piloter la production avec un logiciel de GPAO.",["Industrie"]]]}
+];
+$("cats").innerHTML = cats.map(c => `<div class="cat" id="${c.id}">
+  <div class="cat-h">${ic(c.i, c.c)}<div><h3>${esc(c.t)}</h3><p>${esc(c.d)}</p></div></div>
+  <div class="grid">${c.s.map(s => `<div class="svc"><h4>${esc(s[0])}</h4><p>${esc(s[1])}</p><div class="tags">${s[2].map(t=>`<span class="tag">${esc(t)}</span>`).join("")}${c.doc?"":'<span class="tag g">Certificat FDFP</span><span class="tag">En ligne</span>'}</div><button class="btn" type="button" data-s="${esc(s[0])}">Demander ce service</button></div>`).join("")}</div></div>`).join("");
+$("steps").innerHTML = [["pick","#0a7fc2","Choisissez","Parcourez nos services et cliquez sur « Demander ce service »."],
+ ["send","#29b6e6","Envoyez","Remplissez le formulaire et cliquez sur « Envoyer ma demande ». Elle nous parvient directement."],
+ ["talk","#5cb82a","Échangez","Nous vous recontactons pour confirmer les détails et les modalités."],
+ ["star","#073b5e","Réussissez","Recevez vos documents ou suivez votre formation et obtenez votre certificat."]]
+ .map(s => `<div class="step">${ic(s[0], s[1])}<h3>${s[2]}</h3><p>${s[3]}</p></div>`).join("");
+$("tl").innerHTML = [["lock","Confidentialité","Vos informations servent uniquement à traiter votre demande. Elles ne sont jamais revendues ni partagées."],
+ ["card","Aucun paiement sur ce site","Les modalités et le tarif sont convenus directement avec vous, avant tout engagement."],
+ ["talk","Un interlocuteur joignable","Votre demande arrive directement dans notre boîte e-mail. Nous vous recontactons par téléphone, WhatsApp ou e-mail."],
+ ["cert","Formations certifiées","Nos formations sont sanctionnées par un certificat de formation FDFP."]]
+ .map(t => `<li>${ic(t[0], "")}<div><b>${t[1]}</b><span>${t[2]}</span></div></li>`).join("");
+
+/* ---------- illustrations ---------- */
+const DK = "#2a1a10";
+function person(x, y, s, o) {
+  const hair = o.hair || "#1d130c", sk = o.skin, h = o.style || "short";
+  let back = "", top = "";
+  if (h === "afro") back = `<circle cx="0" cy="6" r="35" fill="${hair}"/><circle cx="-22" cy="20" r="18" fill="${hair}"/><circle cx="22" cy="20" r="18" fill="${hair}"/>`;
+  if (h === "braids") back = `<rect x="-31" y="2" width="12" height="78" rx="6" fill="${hair}"/><rect x="19" y="2" width="12" height="78" rx="6" fill="${hair}"/>`;
+  if (h === "bun") back = `<circle cx="0" cy="-16" r="13" fill="${hair}"/>`;
+  if (h !== "afro") top = `<path d="M-25 16C-27-12 27-12 25 16C20 3 9 0 0 1C-9 0-20 3-25 16Z" fill="${hair}"/>`;
+  if (h === "bald") top = "";
+  const shirt = o.shirt, col = o.collar || "#ffffff";
+  return `<g transform="translate(${x} ${y}) scale(${s})">${back}
+  <path d="M-48 132C-48 82-32 64 0 64S48 82 48 132Z" fill="${shirt}"/>
+  ${o.tie ? `<path d="M-12 64L0 80 12 64Z" fill="${col}"/><path d="M-3 78h6l3 34-6 7-6-7z" fill="${o.tie}"/>` : `<path d="M-11 64L0 79 11 64Z" fill="${sk}"/>`}
+  ${o.jacket ? `<path d="M-48 132C-48 82-32 64-12 64L0 104 12 64C32 64 48 82 48 132H22L0 104-22 132Z" fill="${o.jacket}"/>` : ""}
+  <rect x="-8" y="40" width="16" height="26" rx="6" fill="${sk}"/>
+  <circle cx="-23" cy="20" r="6" fill="${sk}"/><circle cx="23" cy="20" r="6" fill="${sk}"/>
+  <ellipse cx="0" cy="18" rx="23" ry="27" fill="${sk}"/>${top}
+  ${o.glasses ? `<g fill="none" stroke="${DK}" stroke-width="2"><circle cx="-9" cy="18" r="7"/><circle cx="9" cy="18" r="7"/><path d="M-2 18h4"/></g>` : ""}
+  <path d="M-13 18q4-5 8 0M5 18q4-5 8 0" stroke="${DK}" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+  <circle cx="-14" cy="27" r="4" fill="#ff8a7a" opacity=".35"/><circle cx="14" cy="27" r="4" fill="#ff8a7a" opacity=".35"/>
+  <path d="M-9 29Q0 41 9 29Z" fill="#fff" stroke="${DK}" stroke-width="2" stroke-linejoin="round"/>
+  ${o.earring ? `<circle cx="-23" cy="29" r="3" fill="#ffd34d"/><circle cx="23" cy="29" r="3" fill="#ffd34d"/>` : ""}
+  </g>`;
+}
+const card = (x, y, w, h, inner) => `<g transform="translate(${x} ${y})"><rect width="${w}" height="${h}" rx="16" fill="#fff" filter="url(#sh)"/>${inner}</g>`;
+const defs = id => `<defs><filter id="sh" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#0a3b5e" flood-opacity=".18"/></filter>
+ <linearGradient id="g${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#29b6e6"/><stop offset="1" stop-color="#0a7fc2"/></linearGradient></defs>`;
+const plant = (x, y) => `<g transform="translate(${x} ${y})"><path d="M0 0C-26-30-20-60-2-74 4-46 8-20 0 0Z" fill="#5cb82a"/><path d="M0 0C20-24 34-40 46-44 40-20 22-6 0 0Z" fill="#7ccf2a"/><path d="M0 0C-16-14-34-20-44-18-36-4-18 2 0 0Z" fill="#4aa21f"/><path d="M-20 0h40l-6 34h-28z" fill="#fff" stroke="#dbe9f2" stroke-width="2"/></g>`;
+
+$("ill1").innerHTML = defs(1) + `
+ <circle cx="300" cy="230" r="200" fill="#29b6e6" opacity=".14"/><circle cx="300" cy="230" r="140" fill="#29b6e6" opacity=".14"/>
+ <circle cx="70" cy="70" r="28" fill="#7ccf2a" opacity=".8"/><circle cx="510" cy="300" r="14" fill="#5cb82a"/>
+ <path d="M40 210l10 10M50 210l-10 10" stroke="#0a7fc2" stroke-width="3" stroke-linecap="round"/>
+ <rect x="180" y="96" width="240" height="150" rx="14" fill="#fff" opacity=".9"/>
+ <path d="M200 220l40-30 40 14 46-44 44 18" fill="none" stroke="#29b6e6" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+ <g fill="#5cb82a">${[0,1,2,3].map(i=>`<rect x="${210+i*52}" y="${130+(i%2)*10}" width="30" height="8" rx="4" opacity=".5"/>`).join("")}</g>
+ ${person(300, 168, 1.45, {skin:"#8d5524", style:"braids", shirt:"#5cb82a", earring:1})}
+ <path d="M262 190A40 44 0 0 1 338 190" fill="none" stroke="#073b5e" stroke-width="7" stroke-linecap="round" transform="translate(0 -12)"/>
+ <rect x="256" y="183" width="12" height="28" rx="5" fill="#073b5e"/><rect x="332" y="183" width="12" height="28" rx="5" fill="#073b5e"/>
+ <path d="M262 206q6 28 30 26" fill="none" stroke="#073b5e" stroke-width="4" stroke-linecap="round"/><circle cx="294" cy="232" r="5" fill="#073b5e"/>
+ <path d="M190 360l20-92h180l20 92z" fill="#e7f1f8"/><rect x="200" y="268" width="200" height="92" rx="6" fill="url(#g1)"/>
+ <circle cx="300" cy="314" r="13" fill="#fff" opacity=".9"/><path d="M294 314l4 4 8-8" stroke="#0a7fc2" stroke-width="3" fill="none" stroke-linecap="round"/>
+ <rect x="0" y="358" width="560" height="22" rx="4" fill="#0a7fc2"/><rect x="40" y="380" width="480" height="90" fill="#0a7fc2" opacity=".12"/>
+ ${plant(482, 324)}
+ <g transform="translate(92 316)"><rect x="-18" y="0" width="36" height="42" rx="6" fill="#fff" stroke="#dbe9f2" stroke-width="2"/><path d="M18 10q14 0 14 12t-14 10" fill="none" stroke="#dbe9f2" stroke-width="5"/><path d="M-6-8q-6-8 0-16M6-8q-6-8 0-16" stroke="#29b6e6" stroke-width="3" fill="none" stroke-linecap="round"/></g>
+ ${card(386, 30, 160, 106, `<circle cx="36" cy="40" r="20" fill="#5cb82a"/><path d="M28 56l-6 24 14-8 14 8-6-24" fill="#7ccf2a"/><path d="M27 40l6 6 11-12" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="66" y="38" font-size="15" font-weight="800" fill="#0b2a3f" font-family="Plus Jakarta Sans,sans-serif">Certificat</text><text x="66" y="58" font-size="15" font-weight="800" fill="#0a7fc2" font-family="Plus Jakarta Sans,sans-serif">FDFP</text><rect x="66" y="74" width="74" height="6" rx="3" fill="#dbe9f2"/><rect x="66" y="86" width="50" height="6" rx="3" fill="#dbe9f2"/>`)}
+ ${card(400, 176, 150, 62, `<circle cx="32" cy="31" r="18" fill="#e2f5fc"/><path d="M22 28q10-9 20 0M26 32q6-5 12 0" stroke="#0a7fc2" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="32" cy="37" r="2.6" fill="#0a7fc2"/><text x="58" y="28" font-size="13" font-weight="700" fill="#0b2a3f" font-family="Plus Jakarta Sans,sans-serif">Formation</text><text x="58" y="45" font-size="13" font-weight="700" fill="#4f6578" font-family="Plus Jakarta Sans,sans-serif">en ligne</text>`)}
+ ${card(28, 108, 122, 92, `${[34,56,44,70].map((h,i)=>`<rect x="${18+i*24}" y="${78-h}" width="14" height="${h}" rx="4" fill="${i==3?"#5cb82a":"#29b6e6"}"/>`).join("")}`)}`;
+
+$("ill2").innerHTML = defs(2) + `
+ <rect x="20" y="20" width="480" height="250" rx="24" fill="#fff" opacity=".08"/>
+ <circle cx="420" cy="80" r="40" fill="#7ccf2a" opacity=".35"/><circle cx="90" cy="70" r="22" fill="#29b6e6" opacity=".5"/>
+ ${person(140, 112, 1.12, {skin:"#6b4226", style:"short", shirt:"#ffffff", jacket:"#073b5e", tie:"#29b6e6"})}
+ ${person(380, 112, 1.12, {skin:"#a0673f", style:"bun", shirt:"#5cb82a", earring:1, glasses:1})}
+ <path d="M178 200Q220 214 246 226" fill="none" stroke="#073b5e" stroke-width="24" stroke-linecap="round"/>
+ <path d="M342 200Q300 214 274 226" fill="none" stroke="#5cb82a" stroke-width="24" stroke-linecap="round"/>
+ <ellipse cx="252" cy="228" rx="18" ry="13" fill="#6b4226"/><ellipse cx="268" cy="226" rx="18" ry="13" fill="#a0673f"/>
+ <path d="M256 220q8-4 18 0" stroke="#2a1a10" stroke-width="1.6" fill="none" opacity=".5"/>
+ <rect x="0" y="262" width="520" height="22" rx="6" fill="#e7f1f8"/><rect x="30" y="284" width="460" height="96" fill="#e7f1f8" opacity=".25"/>
+ <g transform="translate(160 236) rotate(-6)"><rect width="120" height="58" rx="6" fill="#fff" filter="url(#sh)"/><rect x="12" y="10" width="70" height="6" rx="3" fill="#dbe9f2"/><rect x="12" y="22" width="90" height="6" rx="3" fill="#dbe9f2"/><path d="M14 46q8-10 14 0t14-2 12 0" fill="none" stroke="#0a7fc2" stroke-width="2.5" stroke-linecap="round"/></g>
+ <path d="M300 258l60-18" stroke="#0b2a3f" stroke-width="6" stroke-linecap="round"/><path d="M300 258l-8 3" stroke="#ffd34d" stroke-width="6" stroke-linecap="round"/>
+ ${card(380, 296, 124, 56, `<circle cx="28" cy="28" r="16" fill="#5cb82a"/><path d="M21 28l5 5 9-10" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="52" y="33" font-size="14" font-weight="800" fill="#0b2a3f" font-family="Plus Jakarta Sans,sans-serif">Signé</text>`)}`;
+
+$("ill3").innerHTML = defs(3) + `
+ <rect x="0" y="0" width="520" height="340" rx="22" fill="#29b6e6" opacity=".1"/>
+ <rect x="150" y="22" width="220" height="118" rx="12" fill="#fff" filter="url(#sh)"/>
+ <path d="M170 116l36-26 30 12 40-40 40 18 34-24" fill="none" stroke="#29b6e6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+ <circle cx="350" cy="56" r="7" fill="#5cb82a"/>
+ ${person(96, 162, 1, {skin:"#c68642", style:"afro", shirt:"#29b6e6"})}
+ ${person(260, 176, 1, {skin:"#6b4226", style:"short", shirt:"#0a7fc2", glasses:1})}
+ ${person(424, 162, 1, {skin:"#8d5524", style:"bun", shirt:"#5cb82a", earring:1})}
+ <rect x="0" y="282" width="520" height="20" rx="6" fill="#0a7fc2"/>
+ ${[96,260,424].map((x,i)=>`<path d="M${x-58} 284l10-50h96l10 50z" fill="#e7f1f8"/><rect x="${x-46}" y="236" width="92" height="48" rx="5" fill="${i==1?"#5cb82a":"url(#g3)"}"/><circle cx="${x}" cy="260" r="7" fill="#fff" opacity=".85"/>`).join("")}`;
+
+
+/* ---------- visuels data ---------- */
+const F = 'font-family="Plus Jakarta Sans,sans-serif"';
+const T = (x, y, t, sz, w, c, a) => `<text x="${x}" y="${y}" font-size="${sz}" font-weight="${w}" fill="${c}" ${F}${a ? ` text-anchor="${a}"` : ""}>${t}</text>`;
+let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+$("bin").innerHTML = Array.from({length: 26}, (_, r) => `<text x="0" y="${22 + r * 27}" font-size="18" font-family="ui-monospace,Menlo,monospace" fill="${r % 3 ? "#29b6e6" : "#7ccf2a"}" letter-spacing="6">${Array.from({length: 70}, () => rnd() > .5 ? 1 : 0).join("")}</text>`).join("");
+/* bande binaire -> graphique */
+{
+  let g = "";
+  for (let c = 0; c < 22; c++) for (let r = 0; r < 6; r++) {
+    const op = (1 - c / 26).toFixed(2), b = rnd() > .5 ? 1 : 0;
+    g += `<text x="${10 + c * 22}" y="${30 + r * 22}" font-size="17" font-weight="700" font-family="ui-monospace,Menlo,monospace" fill="${b ? "#29b6e6" : "#7ccf2a"}" opacity="${op}">${b}</text>`;
+  }
+  const bars = [38, 62, 50, 84, 70, 104, 92, 120].map(h => h * .82);
+  $("ill6").innerHTML = g +
+   `<path d="M500 75h120" stroke="#ffffff55" stroke-width="3" stroke-dasharray="6 8"/><path d="M620 63l18 12-18 12z" fill="#7ccf2a"/>
+    <rect x="660" y="6" width="330" height="138" rx="16" fill="#ffffff12" stroke="#ffffff2a"/>
+    ${bars.map((h, i) => `<rect x="${684 + i * 36}" y="${130 - h}" width="22" height="${h}" rx="5" fill="${i === 7 ? "#7ccf2a" : "#29b6e6"}" opacity="${.55 + i * .06}"/>`).join("")}
+    <path d="${bars.map((h, i) => (i ? "L" : "M") + (695 + i * 36) + " " + (120 - h)).join("")}" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>
+    ${T(680, 34, "+ 17 %", 18, 800, "#7ccf2a")}`;
+}
+/* tableau de bord */
+{
+  const card = (x, t, v, d, c) => `<g transform="translate(${x} 70)"><rect width="150" height="78" rx="12" fill="#f4f9fc"/>${T(14, 24, t, 11, 600, "#4f6578")}${T(14, 50, v, 19, 800, "#0b2a3f")}${T(14, 68, d, 11, 700, c)}</g>`;
+  const line1 = [60, 72, 66, 88, 84, 102, 96, 118, 126, 120, 138, 150], line2 = [40, 46, 52, 50, 62, 60, 72, 70, 82, 86, 84, 96];
+  const pts = a => a.map((v, i) => `${(i ? "L" : "M") + (148 + i * 22.5).toFixed(1)} ${(320 - v).toFixed(1)}`).join("");
+  const reg = [["Abidjan", 100], ["Bouaké", 62], ["San-Pédro", 48], ["Yamoussoukro", 36], ["Korhogo", 28]];
+  const arc = (a0, a1, col) => { const R = 44, cx = 560, cy = 340, p = a => [cx + R * Math.cos(a), cy + R * Math.sin(a)]; const [x0, y0] = p(a0), [x1, y1] = p(a1); return `<path d="M${x0.toFixed(1)} ${y0.toFixed(1)}A${R} ${R} 0 ${a1 - a0 > Math.PI ? 1 : 0} 1 ${x1.toFixed(1)} ${y1.toFixed(1)}" fill="none" stroke="${col}" stroke-width="16"/>`; };
+  const A = -Math.PI / 2, tau = Math.PI * 2;
+  $("ill4").innerHTML = `<rect width="640" height="420" rx="18" fill="#fff"/>
+   <rect width="640" height="44" rx="18" fill="#eef6fb"/><rect y="26" width="640" height="18" fill="#eef6fb"/>
+   <circle cx="22" cy="22" r="6" fill="#ff6b6b"/><circle cx="42" cy="22" r="6" fill="#ffc94d"/><circle cx="62" cy="22" r="6" fill="#5cb82a"/>
+   ${T(86, 27, "Tableau de bord des ventes · Power BI", 13, 700, "#0b2a3f")}
+   <rect x="500" y="12" width="124" height="20" rx="10" fill="#fff"/>${T(562, 26, "Exemple illustratif", 10, 600, "#4f6578", "middle")}
+   <rect x="0" y="44" width="60" height="376" fill="#073b5e"/>
+   ${[0, 1, 2, 3].map(i => `<rect x="18" y="${70 + i * 44}" width="24" height="24" rx="6" fill="${i ? "#ffffff2a" : "#29b6e6"}"/>`).join("")}
+   ${card(76, "Chiffre d'affaires", "48,2 M FCFA", "▲ 12 % vs mois dernier", "#3d8a14")}
+   ${card(236, "Commandes", "1 284", "▲ 8 %", "#3d8a14")}
+   ${card(396, "Délai moyen", "2,4 jours", "▼ 0,6 jour", "#0a7fc2")}
+   <rect x="556" y="70" width="70" height="78" rx="12" fill="#5cb82a"/>${T(591, 104, "94 %", 18, 800, "#fff", "middle")}${T(591, 124, "satisfaction", 9, 600, "#eaffd9", "middle")}
+   <rect x="76" y="162" width="390" height="180" rx="12" fill="#f4f9fc"/>${T(92, 186, "Évolution mensuelle", 12, 700, "#0b2a3f")}
+   ${[0, 1, 2, 3].map(i => `<path d="M148 ${320 - i * 40}H400" stroke="#dbe9f2"/>`).join("")}
+   <path d="${pts(line1)}L395.5 320H148Z" fill="#29b6e6" opacity=".15"/>
+   <path d="${pts(line1)}" fill="none" stroke="#0a7fc2" stroke-width="3" stroke-linejoin="round"/>
+   <path d="${pts(line2)}" fill="none" stroke="#5cb82a" stroke-width="3" stroke-dasharray="1 0" stroke-linejoin="round"/>
+   <circle cx="395.5" cy="170" r="5" fill="#0a7fc2"/>
+   ${T(92, 330, "Jan", 10, 600, "#4f6578")}${T(440, 330, "Déc", 10, 600, "#4f6578", "end")}
+   <rect x="96" y="200" width="10" height="4" rx="2" fill="#0a7fc2"/>${T(110, 205, "2026", 10, 600, "#4f6578")}<rect x="96" y="212" width="10" height="4" rx="2" fill="#5cb82a"/>${T(110, 217, "2025", 10, 600, "#4f6578")}
+   <rect x="476" y="162" width="150" height="110" rx="12" fill="#f4f9fc"/>${T(490, 184, "Par région", 12, 700, "#0b2a3f")}
+   ${reg.map((r, i) => `${T(490, 202 + i * 15, r[0], 9, 600, "#4f6578")}<rect x="556" y="${195 + i * 15}" width="${r[1] * .6}" height="8" rx="4" fill="${i ? "#29b6e6" : "#0a7fc2"}"/>`).join("")}
+   <rect x="476" y="282" width="150" height="124" rx="12" fill="#f4f9fc"/>
+   ${arc(A, A + tau * .55, "#0a7fc2")}${arc(A + tau * .55, A + tau * .82, "#29b6e6")}${arc(A + tau * .82, A + tau * .999, "#5cb82a")}
+   ${T(560, 345, "55 %", 13, 800, "#0b2a3f", "middle")}${T(490, 300, "Canaux", 12, 700, "#0b2a3f")}
+   <rect x="76" y="352" width="390" height="54" rx="12" fill="#eaf7e0"/>
+   <circle cx="100" cy="379" r="12" fill="#5cb82a"/><path d="M95 379l4 4 7-8" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+   ${T(122, 375, "Insight : Abidjan porte 36 % des ventes,", 12, 700, "#0b2a3f")}${T(122, 392, "la croissance accélère depuis septembre.", 12, 500, "#3d5a2a")}`;
+}
+/* flux Power Automate */
+{
+  const step = (y, col, title, sub, icon) => `<g transform="translate(30 ${y})"><rect width="300" height="62" rx="12" fill="#fff"/><rect width="6" height="62" rx="3" fill="${col}"/>
+    <rect x="18" y="15" width="32" height="32" rx="8" fill="${col}"/><g transform="translate(26 23)" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">${icon}</g>
+    ${T(62, 28, title, 13, 700, "#0b2a3f")}${T(62, 46, sub, 11, 500, "#4f6578")}</g>`;
+  const arrow = y => `<path d="M180 ${y}v22" stroke="#cfe7f6" stroke-width="2"/><path d="M174 ${y + 16}l6 8 6-8" fill="#cfe7f6"/>`;
+  $("ill5").innerHTML = `<rect width="360" height="494" rx="18" fill="#ffffff14" stroke="#ffffff2a"/>
+   ${T(30, 34, "Flux Power Automate", 15, 800, "#fff")}
+   <rect x="232" y="18" width="100" height="24" rx="12" fill="#5cb82a"/>${T(282, 34, "Exécution réussie", 9.5, 700, "#fff", "middle")}
+   ${step(54, "#0a7fc2", "Lorsqu'une demande arrive", "Déclencheur · Formulaire", '<path d="M2 1h12v14H2zM5 6h6M5 10h4"/>')}
+   ${arrow(116)}
+   ${step(140, "#7a5af8", "Condition", "Si le montant dépasse 500 000 FCFA", '<path d="M8 1l7 7-7 7-7-7z"/>')}
+   <path d="M180 202v14M100 216h160M100 216v14M260 216v14" stroke="#cfe7f6" stroke-width="2" fill="none"/>
+   ${T(92, 212, "Oui", 10, 700, "#7ccf2a", "end")}${T(268, 212, "Non", 10, 700, "#cfe7f6")}
+   <g transform="translate(30 232)"><rect width="140" height="62" rx="12" fill="#fff"/><rect width="6" height="62" rx="3" fill="#5cb82a"/>${T(16, 28, "Approbation", 12, 700, "#0b2a3f")}${T(16, 46, "du responsable", 10, 500, "#4f6578")}</g>
+   <g transform="translate(190 232)"><rect width="140" height="62" rx="12" fill="#fff"/><rect width="6" height="62" rx="3" fill="#29b6e6"/>${T(16, 28, "Validation", 12, 700, "#0b2a3f")}${T(16, 46, "automatique", 10, 500, "#4f6578")}</g>
+   <path d="M100 294v14M260 294v14M100 308h160M180 308v18" stroke="#cfe7f6" stroke-width="2" fill="none"/>
+   ${step(326, "#217346", "Ajouter une ligne dans Excel", "Suivi des demandes", '<path d="M1 1h14v14H1zM1 6h14M6 1v14"/>')}
+   ${arrow(388)}
+   ${step(414, "#0a7fc2", "Envoyer un e-mail", "Confirmation au client", '<path d="M1 3h14v10H1zM1 4l7 5 7-5"/>')}`;
+}
+
+/* ---------- formulaire ---------- */
+$("svc").innerHTML = '<option value="">Choisir un service…</option>' + cats.map(c => `<optgroup label="${esc(c.t)}">${c.s.map(s => `<option>${esc(s[0])}</option>`).join("")}</optgroup>`).join("");
+const docSvc = new Set(cats[0].s.map(s => s[0]));
+const radio = n => (document.querySelector(`input[name=${n}]:checked`) || {}).value || "";
+const isTrain = () => $("svc").value && !docSvc.has($("svc").value);
+const sync = () => {
+  $("fmtBox").style.display = $("upBox").style.display = docSvc.has($("svc").value) ? "" : "none";
+  $("eqBox").style.display = isTrain() ? "" : "none";
+  $("warn").classList.toggle("on", isTrain() && (radio("pc") === "Non" || radio("wifi") === "Non"));
+};
+$("f").addEventListener("change", sync); sync();
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-s]"); if (!b) return;
+  $("svc").value = b.dataset.s; sync();
+  $("demande").scrollIntoView(); setTimeout(() => $("nom").focus({preventScroll:true}), 450);
+});
+/* fichiers */
+const MAXF = 5, MAXB = 10 * 1024 * 1024;
+let files = [];
+const kb = n => n > 1048576 ? (n / 1048576).toFixed(1).replace(".", ",") + " Mo" : Math.max(1, Math.round(n / 1024)) + " Ko";
+const drawFiles = () => {
+  $("flist").innerHTML = files.map((f, i) => `<li><span>${esc(f.name)}</span><small>${kb(f.size)}</small><button type="button" data-rm="${i}" aria-label="Retirer ${esc(f.name)}">×</button></li>`).join("");
+  try { const dt = new DataTransfer(); files.forEach(f => dt.items.add(f)); $("files").files = dt.files; } catch (e) {}
+};
+const addFiles = list => {
+  const bad = [];
+  for (const f of list) {
+    if (files.reduce((t, g) => t + g.size, 0) + f.size > MAXB) bad.push(f.name + " (10 Mo au total dépassés)");
+    else if (files.length >= MAXF) bad.push(f.name + " (5 fichiers maximum)");
+    else if (!files.some(g => g.name === f.name && g.size === f.size)) files.push(f);
+  }
+  $("err").textContent = bad.length ? "Fichiers non ajoutés : " + bad.join(", ") + "." : "";
+  drawFiles();
+};
+$("files").addEventListener("change", e => { e.stopPropagation(); addFiles([...$("files").files].filter(f => !files.includes(f))); });
+$("flist").addEventListener("click", e => { const b = e.target.closest("[data-rm]"); if (b) { files.splice(+b.dataset.rm, 1); drawFiles(); } });
+const dz = document.querySelector(".drop");
+["dragenter","dragover"].forEach(t => dz.addEventListener(t, e => { e.preventDefault(); dz.classList.add("over"); }));
+["dragleave","drop"].forEach(t => dz.addEventListener(t, e => { e.preventDefault(); dz.classList.remove("over"); }));
+dz.addEventListener("drop", e => addFiles(e.dataTransfer.files));
+const KEY = "sjc-draft", fields = ["nom","tel","mail","ville"];
+try { const d = JSON.parse(localStorage.getItem(KEY) || "{}"); fields.forEach(k => { if (d[k]) $(k).value = d[k]; }); } catch (e) {}
+let text = "";
+const show = (kind, title, para) => {
+  const d = $("done"); d.className = "done on " + kind;
+  $("doneT").textContent = title; $("doneP").textContent = para; $("out").textContent = text;
+  d.scrollIntoView({block:"nearest"});
+};
+const send = fd => new Promise((ok, ko) => {
+  const x = new XMLHttpRequest();
+  x.open("POST", PHP_ENDPOINT);
+  x.upload.onprogress = e => { if (e.lengthComputable) $("go").textContent = "Envoi en cours… " + Math.round(e.loaded / e.total * 100) + " %"; };
+  x.onload = () => { try { ok(JSON.parse(x.responseText)); } catch (e) { ko(e); } };
+  x.onerror = () => ko(new Error("réseau"));
+  x.send(fd);
+});
+$("f").addEventListener("submit", async e => {
+  e.preventDefault();
+  const v = k => $(k).value.trim(), miss = [];
+  if (!v("svc")) miss.push("le service"); if (!v("nom")) miss.push("votre nom"); if (!v("tel")) miss.push("votre numéro");
+  if (isTrain() && (!radio("pc") || !radio("wifi"))) miss.push("vos réponses sur l'ordinateur et le Wi-Fi");
+  if (v("mail") && !$("mail").checkValidity()) miss.push("un e-mail valide");
+  if (!$("ok").checked) miss.push("votre accord pour l'utilisation de vos informations");
+  if (miss.length) { $("err").textContent = "Merci d'indiquer " + miss.join(", ") + "."; $("done").className = "done"; return; }
+  $("err").textContent = "";
+  try { const d = {}; fields.forEach(k => d[k] = v(k)); localStorage.setItem(KEY, JSON.stringify(d)); } catch (e) {}
+  const docs = docSvc.has(v("svc")) ? files : [];
+  text = ["Service : " + v("svc"),
+    docSvc.has(v("svc")) ? "Format : " + radio("fmt") : "",
+    isTrain() ? "Ordinateur : " + radio("pc") + " · Wi-Fi : " + radio("wifi") : "",
+    "Nom : " + v("nom"), "WhatsApp / tél. : " + v("tel"),
+    v("mail") ? "E-mail : " + v("mail") : "", v("ville") ? "Ville : " + v("ville") : "",
+    docs.length ? "Documents joints : " + docs.map(f => f.name).join(", ") : "",
+    v("msg") ? "\nMessage : " + v("msg") : ""].filter(Boolean).join("\n");
+  if (MODE === "formsubmit") {
+    const f = $("f"), add = (n, val) => { const i = document.createElement("input"); i.type = "hidden"; i.name = n; i.value = val; f.appendChild(i); };
+    f.querySelectorAll("[data-tmp]").forEach(n => n.remove());
+    const before = new Set(f.querySelectorAll("input"));
+    add("_subject", "Nouvelle demande : " + v("svc") + " — " + v("nom"));
+    add("_template", "table"); add("_captcha", "false");
+    add("_next", new URL("merci.html", location.href).href);
+    f.querySelectorAll("#fmtBox input").forEach(i => i.disabled = !docSvc.has(v("svc")));
+    f.querySelectorAll("#eqBox input").forEach(i => i.disabled = !isTrain());
+    $("files").removeAttribute("name");
+    docs.forEach((file, k) => { const i = document.createElement("input"); i.type = "file"; i.name = "piece_jointe_" + (k + 1); i.hidden = true; const dt = new DataTransfer(); dt.items.add(file); i.files = dt.files; f.appendChild(i); });
+    f.querySelectorAll("input").forEach(n => { if (!before.has(n)) n.dataset.tmp = 1; });
+    f.action = "https://formsubmit.co/" + DEST; f.method = "POST"; f.enctype = "multipart/form-data";
+    $("go").disabled = true; $("go").textContent = "Envoi en cours…";
+    f.submit();
+    return;
+  }
+  if (MODE === "apercu") {
+    show("info", "Aperçu : aucune demande n'a été envoyée", "Sur le site hébergé, ce bouton envoie la demande et les documents par e-mail à stage.jobsconnect@gmail.com. Voici ce qui serait transmis :");
+    return;
+  }
+  const fd = new FormData($("f")); fd.delete("fichiers[]"); docs.forEach(f => fd.append("fichiers[]", f)); fd.set("details", text);
+  $("go").disabled = true; $("go").textContent = "Envoi en cours…";
+  try {
+    const r = await send(fd);
+    if (r.ok) {
+      show("", "Merci " + v("nom").split(" ")[0] + ", votre demande a bien été envoyée", "Nous l'avons reçue" + (docs.length ? " avec vos documents" : "") + " et nous vous recontactons très bientôt." + (v("mail") ? " Un accusé de réception a été envoyé à " + v("mail") + "." : ""));
+      $("f").querySelectorAll("textarea").forEach(t => t.value = ""); files = []; drawFiles();
+    } else show("bad", "La demande n'a pas pu être envoyée", (r.error || "Une erreur est survenue.") + " Vérifiez vos informations et réessayez.");
+  } catch (x) { show("bad", "La demande n'a pas pu être envoyée", "Vérifiez votre connexion internet et réessayez. Si le problème continue, écrivez-nous à stage.jobsconnect@gmail.com."); }
+  $("go").disabled = false; $("go").textContent = "Envoyer ma demande";
+});
+addEventListener("pageshow", () => { $("go").disabled = false; $("go").textContent = "Envoyer ma demande"; });
+$("again").addEventListener("click", () => { $("done").className = "done"; $("svc").value = ""; sync(); $("svc").focus(); });
+}
+</script>
+</body>
+</html>
