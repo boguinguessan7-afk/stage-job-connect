@@ -74,6 +74,7 @@ nav .btn{min-height:44px;padding:0 18px;font-size:15px;margin-left:6px}
 .svc h4{margin:0;font-size:18px;line-height:1.25;font-weight:700}
 .svc p{margin:0;color:var(--mute);font-size:15px;flex:1}
 .tags{display:flex;gap:6px;flex-wrap:wrap}
+.price{white-space:nowrap}.price b{font-size:22px;font-weight:800;color:var(--bt);letter-spacing:-.01em}.price small{color:var(--mute);font-size:14px;font-weight:600}
 .tag{font-size:13px;padding:3px 10px;border-radius:999px;background:var(--soft);color:var(--bt);font-weight:600}
 .tag.g{color:var(--gt);background:light-dark(#eef8e6,#12301c)}
 .svc .btn{min-height:44px;font-size:15px;margin-top:6px;background:var(--soft);color:var(--bt);box-shadow:none}
@@ -327,34 +328,36 @@ const ICON = {
  card:'<rect x="3" y="6" width="18" height="12" rx="2" fill="none" stroke="#fff" stroke-width="2"/><path d="M3 10h18" stroke="#fff" stroke-width="2"/>',
  cert:'<circle cx="12" cy="9" r="5" fill="none" stroke="#fff" stroke-width="2"/><path d="M9 13l-2 8 5-3 5 3-2-8" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>'
 };
+const prix = n => n ? n.toLocaleString("fr-FR").replace(/\s/g, "\u00a0") + "\u00a0FCFA" : "";
 const ic = (k, bg) => `<span class="ic" style="background:${bg}"><svg viewBox="0 0 24 24">${ICON[k]}</svg></span>`;
 const cats = [
  {id:"candidature",t:"CV et lettres de motivation",d:"Des documents clairs et professionnels, livrés en PDF et en Word.",c:"#0a7fc2",i:"doc",doc:1,
-  s:[["CV en français","Mise en page moderne et contenu mis en valeur pour votre secteur.",["Français","PDF","Word"]],
-     ["CV en anglais","CV rédigé en anglais pour les candidatures internationales.",["Anglais","PDF","Word"]],
-     ["Lettre de motivation en français","Lettre personnalisée selon l'offre ou l'entreprise visée.",["Français","PDF","Word"]],
-     ["Lettre de motivation en anglais","Cover letter adaptée au poste et au pays visé.",["Anglais","PDF","Word"]]]},
+  s:[["CV en français","Mise en page moderne et contenu mis en valeur pour votre secteur.",["Français","PDF","Word"],2500],
+     ["CV en anglais","CV rédigé en anglais pour les candidatures internationales.",["Anglais","PDF","Word"],2500],
+     ["Lettre de motivation en français","Lettre personnalisée selon l'offre ou l'entreprise visée.",["Français","PDF","Word"],1500],
+     ["Lettre de motivation en anglais","Cover letter adaptée au poste et au pays visé.",["Anglais","PDF","Word"],1500]]},
  {id:"digital",t:"Formations bureautique, data et Power Platform",d:"Les outils numériques que les employeurs demandent au quotidien.",c:"#29b6e6",i:"data",
-  s:[["Pack Office complet","Word, Excel, PowerPoint et Outlook, des bases aux usages avancés.",["Bureautique"]],
+  s:[["Excel avancé","Formules avancées, tableaux croisés dynamiques, graphiques et automatisation.",["Bureautique"],80000],
+     ["Word et PowerPoint","Documents professionnels et présentations percutantes.",["Bureautique"],100000],
      ["SQL","Interroger, filtrer et analyser des bases de données.",["Data"]],
      ["Data et analytics","Nettoyer, analyser et interpréter des données pour décider.",["Data"]],
-     ["Power BI","Construire des tableaux de bord et des rapports interactifs.",["Power Platform"]],
-     ["Power Apps","Créer des applications métier sans coder.",["Power Platform"]],
-     ["Power Automate","Automatiser les tâches et les flux de travail répétitifs.",["Power Platform"]]]},
+     ["Power BI","Construire des tableaux de bord et des rapports interactifs.",["Power Platform"],100000],
+     ["Power Apps","Créer des applications métier sans coder.",["Power Platform"],250000],
+     ["Power Automate","Automatiser les tâches et les flux de travail répétitifs.",["Power Platform"],150000]]},
  {id:"metiers",t:"Formations métier",d:"Des compétences opérationnelles pour la gestion, la finance et l'industrie.",c:"#5cb82a",i:"job",
   s:[["Logistique","Gestion des stocks, des flux et de la chaîne d'approvisionnement.",["Gestion"]],
      ["Ressources humaines","Recrutement, administration du personnel et gestion des talents.",["Gestion"]],
      ["Comptabilité","Principes comptables, écritures et états financiers.",["Finance"]],
      ["Modélisation financière","Construire des modèles de prévision et d'évaluation sur Excel.",["Finance"]],
      ["Suivi et évaluation de projet","Indicateurs, cadre logique et rapports de suivi.",["Projet"]],
-     ["Kaizen et Lean Six Sigma","Amélioration continue et réduction de la variabilité.",["Industrie"]],
+     ["Introduction au Kaizen et au Lean Six Sigma","Les bases de l'amélioration continue et de la réduction de la variabilité.",["Industrie"],200000],
      ["Lean management","Éliminer les gaspillages et fluidifier les processus.",["Industrie"]],
      ["Suivi de la maintenance par GMAO","Planifier et suivre la maintenance avec un logiciel de GMAO.",["Industrie"]],
      ["Suivi de la production par GPAO","Piloter la production avec un logiciel de GPAO.",["Industrie"]]]}
 ];
 $("cats").innerHTML = cats.map(c => `<div class="cat" id="${c.id}">
   <div class="cat-h">${ic(c.i, c.c)}<div><h3>${esc(c.t)}</h3><p>${esc(c.d)}</p></div></div>
-  <div class="grid">${c.s.map(s => `<div class="svc"><h4>${esc(s[0])}</h4><p>${esc(s[1])}</p><div class="tags">${s[2].map(t=>`<span class="tag">${esc(t)}</span>`).join("")}${c.doc?"":'<span class="tag g">Certificat FDFP</span><span class="tag">En ligne</span>'}</div><button class="btn" type="button" data-s="${esc(s[0])}">Demander ce service</button></div>`).join("")}</div></div>`).join("");
+  <div class="grid">${c.s.map(s => `<div class="svc"><h4>${esc(s[0])}</h4><div class="price">${s[3] ? `<b>${prix(s[3])}</b>${c.doc ? "" : " <small>la formation</small>"}` : "<small>Tarif sur demande</small>"}</div><p>${esc(s[1])}</p><div class="tags">${s[2].map(t=>`<span class="tag">${esc(t)}</span>`).join("")}${c.doc?"":'<span class="tag g">Certificat FDFP</span><span class="tag">En ligne</span>'}</div><button class="btn" type="button" data-s="${esc(s[0])}">Demander ce service</button></div>`).join("")}</div></div>`).join("");
 $("steps").innerHTML = [["pick","#0a7fc2","Choisissez","Parcourez nos services et cliquez sur « Demander ce service »."],
  ["send","#29b6e6","Envoyez","Remplissez le formulaire et cliquez sur « Envoyer ma demande ». Elle nous parvient directement."],
  ["talk","#5cb82a","Échangez","Nous vous recontactons pour confirmer les détails et les modalités."],
@@ -521,7 +524,7 @@ $("bin").innerHTML = Array.from({length: 26}, (_, r) => `<text x="0" y="${22 + r
 }
 
 /* ---------- formulaire ---------- */
-$("svc").innerHTML = '<option value="">Choisir un service…</option>' + cats.map(c => `<optgroup label="${esc(c.t)}">${c.s.map(s => `<option>${esc(s[0])}</option>`).join("")}</optgroup>`).join("");
+$("svc").innerHTML = '<option value="">Choisir un service…</option>' + cats.map(c => `<optgroup label="${esc(c.t)}">${c.s.map(s => `<option value="${esc(s[0])}">${esc(s[0])}${s[3] ? " · " + prix(s[3]) : ""}</option>`).join("")}</optgroup>`).join("");
 const docSvc = new Set(cats[0].s.map(s => s[0]));
 const radio = n => (document.querySelector(`input[name=${n}]:checked`) || {}).value || "";
 const isTrain = () => $("svc").value && !docSvc.has($("svc").value);
@@ -587,7 +590,8 @@ $("f").addEventListener("submit", async e => {
   $("err").textContent = "";
   try { const d = {}; fields.forEach(k => d[k] = v(k)); localStorage.setItem(KEY, JSON.stringify(d)); } catch (e) {}
   const docs = docSvc.has(v("svc")) ? files : [];
-  text = ["Service : " + v("svc"),
+  const tarif = (cats.flatMap(c => c.s).find(x => x[0] === v("svc")) || [])[3];
+  text = ["Service : " + v("svc"), "Tarif : " + (tarif ? prix(tarif) : "sur demande"),
     docSvc.has(v("svc")) ? "Format : " + radio("fmt") : "",
     isTrain() ? "Ordinateur : " + radio("pc") + " · Wi-Fi : " + radio("wifi") : "",
     "Nom : " + v("nom"), "WhatsApp / tél. : " + v("tel"),
@@ -599,6 +603,7 @@ $("f").addEventListener("submit", async e => {
     f.querySelectorAll("[data-tmp]").forEach(n => n.remove());
     const before = new Set(f.querySelectorAll("input"));
     add("_subject", "Nouvelle demande : " + v("svc") + " — " + v("nom"));
+    add("tarif", tarif ? prix(tarif) : "sur demande");
     add("_template", "table"); add("_captcha", "false");
     add("_next", new URL("merci.html", location.href).href);
     f.querySelectorAll("#fmtBox input").forEach(i => i.disabled = !docSvc.has(v("svc")));
